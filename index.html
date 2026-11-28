@@ -126,6 +126,8 @@
   .pos.p3 .num{color:#6ea8ff}
   .pos.p3 .bar i{background:#6ea8ff;box-shadow:0 0 12px #6ea8ff}
   .pos.p4 .num{color:var(--silver)}
+  .pos.p6 .num{color:#ffd34d}
+  .pos.p6 .bar i{background:#ffd34d;box-shadow:0 0 12px #ffd34d}
   .pos.p5 .num{color:#b48cff}
   .pos.p5 .bar i{background:#b48cff;box-shadow:0 0 12px #b48cff}
   .pos.p4 .bar i{background:var(--silver);box-shadow:none}
@@ -166,11 +168,13 @@
   .card.s-ph{border-left-color:#fff}
   .card.s-ship{border-left-color:#6ea8ff}
   .card.s-phc{border-left-color:#b48cff}
+  .card.s-del{border-left-color:#ffd34d}
   .card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .badge{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:2px;white-space:nowrap}
   .b-cust{background:rgba(0,210,190,.14);color:var(--teal);border:1px solid rgba(0,210,190,.4)}
   .b-pack{background:rgba(255,176,32,.12);color:var(--amber);border:1px solid rgba(255,176,32,.4)}
   .b-ph{background:#f4f6f7;color:#0a0b0c}
+  .b-del{background:#ffd34d;color:#1a1400}
   .b-phc{background:rgba(180,140,255,.14);color:#b48cff;border:1px solid rgba(180,140,255,.45)}
   .b-ship{background:rgba(110,168,255,.14);color:#6ea8ff;border:1px solid rgba(110,168,255,.45)}
   .tag{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
@@ -406,8 +410,9 @@
         <button class="pill" data-s="Packed">Packed</button>
         <button class="pill" data-s="Shipped">Shipped</button>
         <button class="pill" data-s="[CHN] Customs Complete">CHN Customs</button>
-        <button class="pill" data-s="[PH] Customs Complete">PH Customs</button>
         <button class="pill" data-s="In Philippines">In Philippines</button>
+        <button class="pill" data-s="[PH] Customs Complete">PH Customs</button>
+        <button class="pill" data-s="Delivered">Delivered</button>
       </div>
       <div class="pills" id="owner-pills">
         <button class="pill on" data-o="all">Everyone</button>
@@ -457,25 +462,25 @@
 </section>
 
 <footer>
-  <div class="wrap">Built from the <b>PINDUODUO ORDERS</b> sheet &middot; Status as of 19 Nov 2026 &middot; Unofficial fan-style theme</div>
+  <div class="wrap">Built from the <b>PINDUODUO ORDERS</b> sheet &middot; Status as of 28 Nov 2026 &middot; Unofficial fan-style theme</div>
 </footer>
 <div class="toast" id="toast">Tracking number copied</div>
 
 <script>
 const orders = [
- {name:"Aerobic Rhythm Pedal - Indoor Home Rehabilitation Fitness Step Stepper for Weight Loss, Children's Exercise Equipment", version:"Multi-functional Stepper [Same as gym model];Medium [Black-Red] Single-layer non-adjustable height [45*28*10CM]", qty:1, price:20.30, total:20.30, php:194.27, status:"[PH] Customs Complete", order:"10/26/2026", eta:"11/26/2026", track:"910654872238", personal:"No"},
- {name:"F1 Racing Driver Refrigerator Magnet - Same as on TV Show 'Grill Grate' - Featuring Verstappen, Leclerc, Hamilton, Russell - Personalized Design", version:"Antonelli", qty:1, price:10.08, total:10.08, php:96.47, status:"In Philippines", order:"10/31/2026", eta:"11/30/2026", track:"910658848060", personal:"Yes"},
+ {name:"Aerobic Rhythm Pedal - Indoor Home Rehabilitation Fitness Step Stepper for Weight Loss, Children's Exercise Equipment", version:"Multi-functional Stepper [Same as gym model];Medium [Black-Red] Single-layer non-adjustable height [45*28*10CM]", qty:1, price:20.30, total:20.30, php:194.27, status:"Delivered", order:"10/26/2026", eta:"11/26/2026", track:"910654872238", personal:"No"},
+ {name:"F1 Racing Driver Refrigerator Magnet - Same as on TV Show 'Grill Grate' - Featuring Verstappen, Leclerc, Hamilton, Russell - Personalized Design", version:"Antonelli", qty:1, price:10.08, total:10.08, php:96.47, status:"[PH] Customs Complete", order:"10/31/2026", eta:"11/30/2026", track:"910658848060", personal:"Yes"},
  {name:"Anti-Drop Starry Sky Glasses Anti-Slip Cover, Silicone Detachment Prevention Device with Ear Pads and Frame Fixer", version:"New Material, No Slipping: [Starry Sky Glasses Anti-Slip Cover] - Black;Ultra Soft[1 piece]", qty:1, price:2.98, total:2.98, php:28.52, status:"In Philippines", order:"10/31/2026", eta:"11/30/2026", track:"910665101332", personal:"Yes"},
- {name:"F1 Driver Helmet Pan Zile Double-Sided Keychain with Buckle, Backpack Charm, Racing Support Material, Gift for Friends", version:"Antonelli [Front side has protective film];Flat 5cm acrylic [mirror image on the back] ring buckle", qty:1, price:0.56, total:0.56, php:5.36, status:"In Philippines", order:"11/01/2026", eta:"12/1/2026", track:"910658848060", personal:"Yes"},
- {name:"F1-themed acrylic wireless keychain pendant - High-end aesthetic niche F1 accessory, Russell keychain", version:"Choose any two (please specify when ordering);Keychain", qty:2, price:2.56, total:5.11, php:48.90, status:"In Philippines", order:"10/31/2026", eta:"11/30/2026", track:"910658848060", personal:"Yes"},
- {name:"Banana Leclerc Sticker - F1 Driver Sticker for Laptop", version:"Two pieces per pack", qty:1, price:0.21, total:0.21, php:2.01, status:"In Philippines", order:"11/01/2026", eta:"12/1/2026", track:"910658848060", personal:"Yes"},
- {name:"F1 Racing Driver Kimi Antonelli High-Definition Acrylic Keychain Bag Charm Pendant", version:"Random style [No specific selection allowed];6CM single-layer double-sided", qty:1, price:0.43, total:0.43, php:4.12, status:"In Philippines", order:"11/01/2026", eta:"12/1/2026", track:"910658848060", personal:"Yes"},
+ {name:"F1 Driver Helmet Pan Zile Double-Sided Keychain with Buckle, Backpack Charm, Racing Support Material, Gift for Friends", version:"Antonelli [Front side has protective film];Flat 5cm acrylic [mirror image on the back] ring buckle", qty:1, price:0.56, total:0.56, php:5.36, status:"[PH] Customs Complete", order:"11/01/2026", eta:"12/1/2026", track:"910658848060", personal:"Yes"},
+ {name:"F1-themed acrylic wireless keychain pendant - High-end aesthetic niche F1 accessory, Russell keychain", version:"Choose any two (please specify when ordering);Keychain", qty:2, price:2.56, total:5.11, php:48.90, status:"[PH] Customs Complete", order:"10/31/2026", eta:"11/30/2026", track:"910658848060", personal:"Yes"},
+ {name:"Banana Leclerc Sticker - F1 Driver Sticker for Laptop", version:"Two pieces per pack", qty:1, price:0.21, total:0.21, php:2.01, status:"[PH] Customs Complete", order:"11/01/2026", eta:"12/1/2026", track:"910658848060", personal:"Yes"},
+ {name:"F1 Racing Driver Kimi Antonelli High-Definition Acrylic Keychain Bag Charm Pendant", version:"Random style [No specific selection allowed];6CM single-layer double-sided", qty:1, price:0.43, total:0.43, php:4.12, status:"[PH] Customs Complete", order:"11/01/2026", eta:"12/1/2026", track:"910658848060", personal:"Yes"},
  {name:"Cartoon F1 Racing Helmet-Themed Flat Acrylic Brooch Pin Decoration, Creative Q-Version Gift", version:"Baby, please place an order [Style 11];F1[Brooch]", qty:1, price:1.99, total:1.99, php:19.04, status:"In Philippines", order:"11/02/2026", eta:"12/2/2026", track:"910658848060", personal:"Yes"},
  {name:"No. 63 Driver Little Sel - Q-version F1 Racing Driver Chip Chew Chew Figure, Anime-style DIY Bestseller with Free Shipping", version:"-", qty:1, price:3.90, total:3.90, php:37.32, status:"In Philippines", order:"11/03/2026", eta:"12/3/2026", track:"910665101332", personal:"Yes"},
  {name:"Women's Mid-Calf Socks with Bow, Autumn/Winter Trendy Lace-Trimmed Disposable Daily Wear Socks", version:"Mohawk socks [White+Oatmeal+Light Gray+Milk White+Black];Ruffle-trimmed mid-calf socks with bow [1-pair pack]", qty:1, price:0.98, total:0.98, php:9.38, status:"In Philippines", order:"11/03/2026", eta:"12/3/2026", track:"910665101332", personal:"Yes"},
  {name:"Bestselling Black, White & Silver Four-Pointed Star Nail Stickers - Simple Versatile Glitter Stars with Waterproof Adhesive Backing for Nail Decoration", version:"Flat Four-pointed Star-848", qty:1, price:0.78, total:0.78, php:7.46, status:"In Philippines", order:"11/03/2026", eta:"12/3/2026", track:"910665101332", personal:"Yes"},
  {name:"No. 12 Xiao Anan Racing Driver Chip, Diameter 39mm - F1 Fan Merchandise, Anime-Themed Accessory from Guzi Baji", version:"-", qty:1, price:3.90, total:3.90, php:37.32, status:"In Philippines", order:"11/04/2026", eta:"12/4/2026", track:"910665101332", personal:"Yes"},
- {name:"F1 Driver Helmet Acrylic Keychain - Zhou Guanyu & Leclerc Carrying Case Pendant Collectible", version:"f1 helmet 0086 keychain;Style 4", qty:1, price:1.92, total:1.92, php:18.37, status:"[CHN] Customs Complete", order:"11/11/2026", eta:"12/11/2026", track:"J&T Express: JT5546910968076", personal:"Yes"},
+ {name:"F1 Driver Helmet Acrylic Keychain - Zhou Guanyu & Leclerc Carrying Case Pendant Collectible", version:"f1 helmet 0086 keychain;Style 4", qty:1, price:1.92, total:1.92, php:18.37, status:"In Philippines", order:"11/11/2026", eta:"12/11/2026", track:"J&T Express: JT5546910968076", personal:"Yes"},
  {name:"Elastic Resistance Band Combo Set - Complete Set for Strength, Chest Muscle Training, Pull-ups, and Athlete Fitness Workout", version:"WH Yellow x [Warm-Up Activation] 5-15 lbs", qty:1, price:1.86, total:1.86, php:17.80, status:"[CHN] Customs Complete", order:"11/12/2026", eta:"12/12/2026", track:"ZTO Express: 79159134835886", personal:"Yes"},
  {name:"Phone, Laptop, and Tablet Camera Cover - Privacy Screen Protector for Apple Tables to Prevent Spying with Hidden Lens Cover", version:"Black;Pack of 1", qty:1, price:1.01, total:1.01, php:9.67, status:"[CHN] Customs Complete", order:"11/13/2026", eta:"12/13/2026", track:"ZTO Express: 75159173062726", personal:"Yes"},
  {name:"Dual-use Mini Hair Straightener & Curling Iron, Portable Big Wave Styling Tool for Dorm Use, Volumizing Student Hair Styler", version:"White straightening iron comes with hair care oil", qty:1, price:0.15, total:0.15, php:1.44, status:"[CHN] Customs Complete", order:"11/14/2026", eta:"12/14/2026", track:"YUNDA: 465860844909021", personal:"No"}
@@ -484,7 +489,7 @@ const orders = [
 const yen = n => "¥" + n.toFixed(2);
 const peso = n => "₱" + n.toFixed(2);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const cls = s => s==="Packed" ? ["s-packed","b-pack"] : s==="Shipped" ? ["s-ship","b-ship"] : s==="[PH] Customs Complete" ? ["s-phc","b-phc"] : s==="In Philippines" ? ["s-ph","b-ph"] : ["","b-cust"];
+const cls = s => s==="Packed" ? ["s-packed","b-pack"] : s==="Shipped" ? ["s-ship","b-ship"] : s==="[PH] Customs Complete" ? ["s-phc","b-phc"] : s==="Delivered" ? ["s-del","b-del"] : s==="In Philippines" ? ["s-ph","b-ph"] : ["","b-cust"];
 const trk = o => o.track ? (o.track.includes(":") ? o.track : "Jetscope: "+o.track) : "";
 const trkNum = o => trk(o).split(": ").slice(1).join(": ");
 
@@ -571,8 +576,9 @@ function renderRace(){
     ["p2","Packed","Packed","in the pit lane"],
     ["p3","Shipped","Shipped","on the road"],
     ["p1","[CHN] Customs Complete","[CHN] Customs Complete","cleared in China"],
+    ["p4","In Philippines","In Philippines","arrived, in customs"],
     ["p5","[PH] Customs Complete","[PH] Customs Complete","cleared in the Philippines"],
-    ["p4","In Philippines","Chequered flag \u00b7 In Philippines","arrived"]
+    ["p6","Delivered","Chequered flag \u00b7 Delivered","at the finish"]
   ];
   document.getElementById("race-status").innerHTML = defs.map(([c,s,label,sub]) => {
     const n = orders.filter(o=>o.status===s).length;
@@ -587,10 +593,11 @@ function renderTower(){
   orders.forEach(o => {
     const [m,d,y] = o.eta.split("/").map(Number);
     const key = y*10000 + m*100 + d;
-    (groups[key] = groups[key] || {m,d,count:0,arrived:false});
+    (groups[key] = groups[key] || {m,d,count:0,here:0,arrived:false});
     groups[key].count++;
-    if (o.status==="In Philippines") groups[key].arrived = true;
+    if (["In Philippines","[PH] Customs Complete","Delivered"].includes(o.status)) groups[key].here++;
   });
+  Object.values(groups).forEach(g => g.arrived = g.here === g.count);
   const rows = Object.keys(groups).sort((a,b)=>a-b).map(k=>groups[k]);
   const max = Math.max(...rows.map(r=>r.count));
   document.getElementById("tower-list").innerHTML = rows.map((r,i)=>
