@@ -112,7 +112,7 @@
   .sec-head p{color:var(--muted);font-size:.9rem}
 
   /* race-strip progress */
-  .grid-pos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .grid-pos{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:16px}
   @media(max-width:1000px){.grid-pos{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:520px){.grid-pos{grid-template-columns:minmax(0,1fr)}}
   .pos{background:var(--panel);border:1px solid var(--line);padding:22px;position:relative;overflow:hidden}
@@ -360,9 +360,9 @@
     <h1><span>Lights Out,</span><br><em>Orders In</em></h1>
     <p>Every parcel, every checkpoint. A pit-wall view of all my Pinduoduo orders &mdash; from customs clearance to the final lap home to the Philippines.</p>
     <div class="hero-meta">
-      <span class="chip"><b>16</b>Orders</span>
-      <span class="chip"><b>¥56.16</b>Total spend</span>
-      <span class="chip"><b>₱537.45</b>In pesos</span>
+      <span class="chip"><b>18</b>Orders</span>
+      <span class="chip"><b>¥61.83</b>Total spend</span>
+      <span class="chip"><b>₱591.71</b>In pesos</span>
     </div>
    </div>
    <aside class="tower" aria-label="Arrivals by ETA">
@@ -375,10 +375,10 @@
 
 <div class="wrap">
   <div class="stats" id="overview">
-    <div class="stat"><div class="k">Orders</div><div class="v">16</div></div>
-    <div class="stat"><div class="k">Items (qty)</div><div class="v">17</div></div>
-    <div class="stat"><div class="k">Total (CNY)</div><div class="v">¥56<small>.16</small></div></div>
-    <div class="stat"><div class="k">Total (PHP)</div><div class="v">₱537<small>.45</small></div></div>
+    <div class="stat"><div class="k">Orders</div><div class="v">18</div></div>
+    <div class="stat"><div class="k">Items (qty)</div><div class="v">19</div></div>
+    <div class="stat"><div class="k">Total (CNY)</div><div class="v">¥61<small>.83</small></div></div>
+    <div class="stat"><div class="k">Total (PHP)</div><div class="v">₱591<small>.71</small></div></div>
   </div>
 </div>
 
@@ -453,7 +453,7 @@
         </thead>
         <tbody id="tbody"></tbody>
         <tfoot>
-          <tr><td colspan="2" data-label="Sheet">Total</td><td data-label="Items">17</td><td></td><td data-label="Total (CNY)">¥56.16</td><td colspan="4"></td><td colspan="2" data-label="Total (PHP)">₱537.45</td></tr>
+          <tr><td colspan="2" data-label="Sheet">Total</td><td data-label="Items">19</td><td></td><td data-label="Total (CNY)">¥61.83</td><td colspan="4"></td><td colspan="2" data-label="Total (PHP)">₱591.71</td></tr>
         </tfoot>
       </table>
     </div>
@@ -462,7 +462,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Built from the <b>PINDUODUO ORDERS</b> sheet &middot; Status as of 28 Nov 2026 &middot; Unofficial fan-style theme</div>
+  <div class="wrap">Built from the <b>PINDUODUO ORDERS</b> sheet &middot; Status as of 29 Nov 2026 &middot; Unofficial fan-style theme</div>
 </footer>
 <div class="toast" id="toast">Tracking number copied</div>
 
@@ -483,7 +483,9 @@ const orders = [
  {name:"F1 Driver Helmet Acrylic Keychain - Zhou Guanyu & Leclerc Carrying Case Pendant Collectible", version:"f1 helmet 0086 keychain;Style 4", qty:1, price:1.92, total:1.92, php:18.37, status:"In Philippines", order:"11/11/2026", eta:"12/11/2026", track:"J&T Express: JT5546910968076", personal:"Yes"},
  {name:"Elastic Resistance Band Combo Set - Complete Set for Strength, Chest Muscle Training, Pull-ups, and Athlete Fitness Workout", version:"WH Yellow x [Warm-Up Activation] 5-15 lbs", qty:1, price:1.86, total:1.86, php:17.80, status:"[CHN] Customs Complete", order:"11/12/2026", eta:"12/12/2026", track:"ZTO Express: 79159134835886", personal:"Yes"},
  {name:"Phone, Laptop, and Tablet Camera Cover - Privacy Screen Protector for Apple Tables to Prevent Spying with Hidden Lens Cover", version:"Black;Pack of 1", qty:1, price:1.01, total:1.01, php:9.67, status:"[CHN] Customs Complete", order:"11/13/2026", eta:"12/13/2026", track:"ZTO Express: 75159173062726", personal:"Yes"},
- {name:"Dual-use Mini Hair Straightener & Curling Iron, Portable Big Wave Styling Tool for Dorm Use, Volumizing Student Hair Styler", version:"White straightening iron comes with hair care oil", qty:1, price:0.15, total:0.15, php:1.44, status:"[CHN] Customs Complete", order:"11/14/2026", eta:"12/14/2026", track:"YUNDA: 465860844909021", personal:"No"}
+ {name:"Dual-use Mini Hair Straightener & Curling Iron, Portable Big Wave Styling Tool for Dorm Use, Volumizing Student Hair Styler", version:"White straightening iron comes with hair care oil", qty:1, price:0.15, total:0.15, php:1.44, status:"[CHN] Customs Complete", order:"11/14/2026", eta:"12/14/2026", track:"YUNDA: 465860844909021", personal:"No"},
+ {name:"[Double-sided Magnetic] A4 Magnetic Document Holder, Leather File Clip, Exam Paper Clamp, Multi-functional Writing Board", version:"A4 magnetic board clip [Sea Salt Blue] 1 piece", qty:1, price:1.30, total:1.30, php:12.44, status:"Shipped", order:"11/29/2026", eta:"12/29/2026", track:"China Post Express Parcel: 9841511210320", personal:"Yes"},
+ {name:"5D Baby Curved Layered Mink Velvet False Eyelashes - No Glue Required, Messy Lazy Three-Step Application, Ultra-Soft Dense Barbie-Like Look", version:"20 rows 200 clusters | [5D Glue-Free Baby Curl False Eyelashes] Super Value Recommendation;No glue needed [Thicker, camera-friendly + Magnifies eyes]", qty:1, price:4.37, total:4.37, php:41.82, status:"Packed", order:"11/29/2026", eta:"12/29/2026", track:"", personal:"Yes"}
 ];
 
 const yen = n => "¥" + n.toFixed(2);
@@ -580,6 +582,8 @@ function renderRace(){
     ["p5","[PH] Customs Complete","[PH] Customs Complete","cleared in the Philippines"],
     ["p6","Delivered","Chequered flag \u00b7 Delivered","at the finish"]
   ];
+  const shown = defs.filter(d => orders.some(o=>o.status===d[1])).length;
+  document.getElementById("race-status").style.setProperty("--cols", shown===6 ? 3 : Math.min(Math.max(shown,1),5));
   document.getElementById("race-status").innerHTML = defs.map(([c,s,label,sub]) => {
     const n = orders.filter(o=>o.status===s).length;
     if (!n) return "";
