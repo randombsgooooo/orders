@@ -368,7 +368,7 @@
    <aside class="tower" aria-label="Arrivals by ETA">
      <div class="tower-head"><span>Timing Tower</span><b>Arrivals by ETA</b></div>
      <ol id="tower-list"></ol>
-     <div class="tower-foot">14 orders &middot; 8 arrival dates</div>
+     <div class="tower-foot"></div>
    </aside>
   </div>
 </div>
@@ -495,7 +495,7 @@ const orders = [
  {name:"Women's Mid-Calf Socks with Bow, Autumn/Winter Trendy Lace-Trimmed Disposable Daily Wear Socks", version:"Mohawk socks [White+Oatmeal+Light Gray+Milk White+Black];Ruffle-trimmed mid-calf socks with bow [1-pair pack]", qty:1, price:0.98, total:0.98, php:9.38, status:"[PH] Customs Complete", order:"11/03/2026", eta:"12/3/2026", track:"910665101332", personal:"Yes"},
  {name:"Bestselling Black, White & Silver Four-Pointed Star Nail Stickers - Simple Versatile Glitter Stars with Waterproof Adhesive Backing for Nail Decoration", version:"Flat Four-pointed Star-848", qty:1, price:0.78, total:0.78, php:7.46, status:"[PH] Customs Complete", order:"11/03/2026", eta:"12/3/2026", track:"910665101332", personal:"Yes"},
  {name:"No. 12 Xiao Anan Racing Driver Chip, Diameter 39mm - F1 Fan Merchandise, Anime-Themed Accessory from Guzi Baji", version:"-", qty:1, price:3.90, total:3.90, php:37.32, status:"[PH] Customs Complete", order:"11/04/2026", eta:"12/4/2026", track:"910665101332", personal:"Yes"},
- {name:"F1 Driver Helmet Acrylic Keychain - Zhou Guanyu & Leclerc Carrying Case Pendant Collectible", version:"f1 helmet 0086 keychain;Style 4", qty:1, price:1.92, total:1.92, php:18.37, status:"[PH] Customs Complete", order:"11/11/2026", eta:"12/11/2026", track:"JetScope: 910675661498", personal:"Yes"},
+ {name:"F1 Driver Helmet Acrylic Keychain - Zhou Guanyu & Leclerc Carrying Case Pendant Collectible", version:"f1 helmet 0086 keychain;Style 4", qty:1, price:1.92, total:1.92, php:18.37, status:"Delivered", order:"11/11/2026", eta:"12/11/2026", track:"JetScope: 910675661498", personal:"Yes"},
  {name:"Elastic Resistance Band Combo Set - Complete Set for Strength, Chest Muscle Training, Pull-ups, and Athlete Fitness Workout", version:"WH Yellow x [Warm-Up Activation] 5-15 lbs", qty:1, price:1.86, total:1.86, php:17.80, status:"[PH] Customs Complete", order:"11/12/2026", eta:"12/12/2026", track:"JetScope: 910684535894", personal:"Yes"},
  {name:"Phone, Laptop, and Tablet Camera Cover - Privacy Screen Protector for Apple Tables to Prevent Spying with Hidden Lens Cover", version:"Black;Pack of 1", qty:1, price:1.01, total:1.01, php:9.67, status:"[PH] Customs Complete", order:"11/13/2026", eta:"12/13/2026", track:"JetScope: 910684535894", personal:"Yes"},
  {name:"Dual-use Mini Hair Straightener & Curling Iron, Portable Big Wave Styling Tool for Dorm Use, Volumizing Student Hair Styler", version:"White straightening iron comes with hair care oil", qty:1, price:0.15, total:0.15, php:1.44, status:"[PH] Customs Complete", order:"11/14/2026", eta:"12/14/2026", track:"JetScope: 910684535894", personal:"No"},
@@ -630,20 +630,22 @@ function renderRace(){
 function renderTower(){
   const mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const groups = {};
-  orders.forEach(o => {
+  // delivered orders are left out entirely, so a date with only delivered orders disappears
+  orders.filter(o => o.status !== "Delivered").forEach(o => {
     const [m,d,y] = o.eta.split("/").map(Number);
     const key = y*10000 + m*100 + d;
     (groups[key] = groups[key] || {m,d,count:0,here:0,arrived:false});
     groups[key].count++;
-    if (["In Philippines","[PH] Customs Complete","Delivered"].includes(o.status)) groups[key].here++;
+    if (["In Philippines","[PH] Customs Complete"].includes(o.status)) groups[key].here++;
   });
-  Object.values(groups).forEach(g => g.arrived = g.here === g.count);
+  Object.values(groups).forEach(g => g.arrived = g.here === g.count);   // white bar: everything left on this date is already in the Philippines
   const rows = Object.keys(groups).sort((a,b)=>a-b).map(k=>groups[k]);
-  const max = Math.max(...rows.map(r=>r.count));
-  document.getElementById("tower-list").innerHTML = rows.map((r,i)=>
+  const max = Math.max(1, ...rows.map(r=>r.count));
+  const pending = rows.reduce((s,r)=>s+r.count,0);
+  document.getElementById("tower-list").innerHTML = rows.length ? rows.map((r,i)=>
     `<li class="${r.arrived?'arrived':''}"><span class="n">${i+1}</span><span class="d">${mon[r.m-1]} ${r.d}</span><span class="bar"><i style="width:${(r.count/max)*100}%"></i></span><span class="c">${r.count}</span></li>`
-  ).join("");
-  document.querySelector(".tower-foot").textContent = `${orders.length} orders · ${rows.length} arrival dates`;
+  ).join("") : `<li style="display:block;color:var(--muted);text-align:center;padding:18px 0">Everything has been delivered.</li>`;
+  document.querySelector(".tower-foot").textContent = rows.length ? `${pending} not yet delivered \u00b7 ${rows.length} arrival dates` : `${orders.length} orders \u00b7 all delivered`;
 }
 
 renderCards(); renderTable(); renderParcels(); renderTower(); renderRace();
